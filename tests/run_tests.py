@@ -50,4 +50,12 @@ class T(unittest.TestCase):
         self.assertEqual([i['text'] for i in x if i['who'] == 'me'], ['第一句', '排队的话', '第一句']); p = ' '.join(i['text'] for i in x if i['who'] == 'partner')
         self.assertIn('发出去的话', p); self.assertNotIn('b.com', p); self.assertNotIn('/k/', p); self.assertIn('稿.png', p)
         self.assertEqual(run('extract.py', f, '-o', o).returncode, 0); self.assertNotIn('发出去的话', open(o, encoding='utf-8').read())
+    def test_提取另外两种会话(self):
+        C = lambda t, role, *x: dict(timestamp=t, type='response_item', payload=dict(type='message', role=role, content=[dict(type='input_text' if role != 'assistant' else 'output_text', text=i) for i in x]))
+        G = lambda t, k, x: dict(created_at=t, type=k, source='', content=x)
+        for rows in ([C('2026-01-02T03:00:00Z', 'user', '# AGENTS.md instructions for x', '<environment_context>x</environment_context>'), C('2026-01-02T03:01:00Z', 'user', '做一块牌子'), C('2026-01-02T03:01:30Z', 'developer', '规则'), C('2026-01-02T03:02:00Z', 'assistant', '做好了')],
+                     [G('2026-01-02T03:01:00Z', 'USER_INPUT', '<USER_REQUEST>\n做一块牌子\n</USER_REQUEST>\n<ADDITIONAL_METADATA>x</ADDITIONAL_METADATA>'), G('2026-01-02T03:01:30Z', 'GENERIC', 'OK'), G('2026-01-02T03:01:40Z', 'SYSTEM_MESSAGE', 'x'), G('2026-01-02T03:02:00Z', 'PLANNER_RESPONSE', '做好了')]):
+            f = os.path.join(self.d, 's.jsonl'); o = os.path.join(self.d, 'o.json')
+            with open(f, 'w', encoding='utf-8') as h: h.write('\n'.join(json.dumps(r, ensure_ascii=False) for r in rows))
+            r = run('extract.py', f, '-o', o); self.assertEqual(r.returncode, 0, r.stderr); self.assertEqual([(i['who'], i['text']) for i in json.load(open(o, encoding='utf-8'))], [('me', '做一块牌子'), ('partner', '做好了')])
 if __name__ == '__main__': unittest.main(warnings="ignore")

@@ -18,7 +18,7 @@ description: 把一个设计项目从头到尾的过程整理成一个能往下�
 ## 第一次整理
 
 1. **找材料。** 对话记录、每一轮的截图、还能打开的旧版本、评审分数、决定记录。先列出来看有多少，再动手。
-2. **取对话。** Claude Code 的会话：
+2. **取对话。** Claude Code、Codex、Antigravity 的会话记录都认得：
    ```bash
    python3 $S/scripts/extract.py --find 项目里的一个词
    python3 $S/scripts/extract.py 会话.jsonl -o dialog.json

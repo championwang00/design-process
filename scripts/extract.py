@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
 """从对话记录里取出「谁在什么时候说了什么」，写成 dialog.json。
 
-  extract.py 会话.jsonl [更多.jsonl] -o dialog.json     Claude Code 的会话文件（在 ~/.claude/projects/<项目>/ 下）
   extract.py --find 关键词                               列出含有这个词的会话文件，帮你找到是哪一个
+  extract.py 会话.jsonl [更多.jsonl] -o dialog.json     取出对话，几个文件会按时间合在一起
+
+认得三种会话文件：
+  Claude Code   ~/.claude/projects/<项目>/<会话>.jsonl
+  Codex         ~/.codex/sessions/<年>/<月>/<日>/rollout-*.jsonl
+  Antigravity   ~/.gemini/antigravity/brain/<会话>/.system_generated/logs/transcript.jsonl
 
 其他工具的对话：自己整理成 dialog.json 即可，格式是
   [{"at": "03-02 14:05:11", "who": "me", "text": "……"}, {"at": "…", "who": "partner", "text": "……"}]
@@ -12,7 +17,12 @@ from datetime import datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _shared import PRIVATE
 
+WHERE = ('~/.claude/projects/*/*.jsonl', '~/.codex/sessions/*/*/*/*.jsonl', '~/.gemini/antigravity/brain/*/.system_generated/logs/transcript.jsonl')
+
 def clean(t):
+    m = re.search(r'<USER_REQUEST>\s*(.*?)\s*</USER_REQUEST>', t, re.S)
+    if m: t = m[1]
+    if re.match(r'\s*(# AGENTS\.md instructions|<(environment_context|user_instructions|permissions|turn_aborted|skill)\b|The following is the Codex agent history|>>> )', t): return ''
     if re.match(r'\s*(This session is being continued|Base directory for this skill|\[SYSTEM NOTIFICATION|\[Image:|Caveat:|Tool loaded)', t): return ''
     if re.search(r'<(task-notification|local-command|agent-message|cross-session-message|side-sessions-event|ci-monitor-event|bash-)', t): return ''
     m = re.search(r'The user sent a new message while you were working:\s*(.*?)\s*(?:This is how Claude Code surfaces|$)', t, re.S)
@@ -33,7 +43,15 @@ def read(path, tools=()):
         try: d = json.loads(l)
         except ValueError: continue
         if d.get('isSidechain') or d.get('isMeta') or d.get('isCompactSummary'): continue
-        ts, k = d.get('timestamp'), d.get('type'); raw = None; who = 'me'
+        ts, k = d.get('timestamp') or d.get('created_at'), d.get('type'); raw = None; who = 'me'
+        if k == 'response_item':  # Codex
+            m = d.get('payload') or {}
+            if m.get('type') != 'message' or m.get('role') not in ('user', 'assistant'): continue
+            for b in m.get('content') or []:
+                if ts and b.get('type') in ('input_text', 'output_text') and b.get('text', '').strip(): yield ts, 'me' if m['role'] == 'user' else 'partner', b['text']
+            continue
+        if k in ('USER_INPUT', 'PLANNER_RESPONSE'):  # Antigravity
+            raw = d.get('content'); who = 'me' if k == 'USER_INPUT' else 'partner'
         if k == 'queue-operation' and d.get('operation') == 'enqueue': raw = d.get('content')
         elif k == 'attachment' and d.get('attachment', {}).get('type') == 'queued_command': raw = d['attachment'].get('prompt')
         elif k in ('user', 'assistant'):
@@ -52,7 +70,7 @@ def main():
     a.add_argument('--tool', action='append', default=[], help='对方是用工具把话发给你的（例如聊天机器人），写工具名的结尾，如 post_message，可写多次')
     o = a.parse_args()
     if o.find:
-        for f in sorted(glob.glob(os.path.expanduser('~/.claude/projects/*/*.jsonl')), key=os.path.getmtime, reverse=True):
+        for f in sorted((f for w in WHERE for f in glob.glob(os.path.expanduser(w))), key=os.path.getmtime, reverse=True):
             n = sum(o.find in l for l in open(f, encoding='utf-8', errors='replace'))
             if n: print(f'{datetime.fromtimestamp(os.path.getmtime(f)):%m-%d %H:%M}  {n:5d} 处  {f}')
         return

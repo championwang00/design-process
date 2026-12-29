@@ -31,9 +31,12 @@ git clone https://github.com/championwang00/design-process ~/.claude/skills/desi
 
 # Codex
 git clone https://github.com/championwang00/design-process ~/.codex/skills/design-process
+
+# Antigravity
+git clone https://github.com/championwang00/design-process ~/.gemini/config/skills/design-process
 ```
 
-其他工具放到它自己的技能目录即可。
+其他工具放到它自己的技能目录即可。几个工具一起用时，克隆一份，其余的用软链接指过去。
 
 ## 使用
 
@@ -42,7 +45,7 @@ git clone https://github.com/championwang00/design-process ~/.codex/skills/desig
 也可以自己跑：
 
 ```bash
-# 找到是哪一次会话，取出对话（Claude Code 的会话记录）
+# 找到是哪一次会话，取出对话（Claude Code、Codex、Antigravity 都行）
 python3 scripts/extract.py --find 项目里的一个词
 python3 scripts/extract.py 会话.jsonl -o dialog.json
 
