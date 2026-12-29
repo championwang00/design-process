@@ -1,0 +1,19 @@
+{
+  "meta": {"title": "麦田角", "me": "店主", "partner": "设计助手", "colors": ["#E3A63B", "#C8553A"], "mark": "mark.svg", "foot": "这是虚构的示例项目，对话和图都是为了演示做的。"},
+  "chapters": [
+    {"title": "先找个说法", "when": "3.2 上午", "summary": "牌子要让人觉得，面包是有人早起烤出来的。", "steps": [
+      {"id": "start", "title": "出发", "status": "ref", "summary": "一块挂在门口的牌子，告诉路过的人今天还剩什么。", "at": "03-02 09:12", "me": ["不要像超市的价签，要让人觉得这是有人早起烤出来的。"]},
+      {"id": "board", "title": "手写黑板", "status": "stop", "summary": "最省事，但每家店都有，店里也没人写字好看。", "at": "03-02 09:40", "me": ["黑板哪家店都有"], "images": [{"src": "img/01-黑板.png", "caption": "卖完的划掉"}], "from": ["start"]},
+      {"id": "icons", "title": "十二个图标", "status": "stop", "summary": "很整齐，可是店主自己都认不出来。", "at": "03-02 09:40", "me": ["图标我分不清哪个是可颂哪个是贝果"], "images": [{"src": "img/02-图标.png", "caption": "线条图标"}], "from": ["start"]}
+    ]},
+    {"title": "牌子就是面包", "when": "3.2 下午", "summary": "卖掉多少，它就少多少。", "steps": [
+      {"id": "loaf", "title": "一条变短的面包", "status": "base", "summary": "想法成立了，但光是少一截，数不出还有几份。", "at": "03-02 10:31", "me": ["这个有意思！但是光是少一截，看不出来到底还有几个"], "partner": ["牌子本身就是一条面包，卖掉多少，它就少多少。"], "images": [{"src": "img/03-一条面包.png", "caption": "从刚出炉到快没了"}], "from": ["start"]},
+      {"id": "slices", "title": "切成片", "status": "base", "summary": "一片就是一份，卖掉的只剩虚线轮廓。", "at": "03-02 14:20", "me": ["对，就是这个。"], "partner": ["一片就是一份，卖掉的只剩虚线轮廓，数一眼就知道。"], "images": [{"src": "img/04-切片.png", "caption": "八片：吐司剩 5，全麦剩 2"}], "from": ["loaf"]},
+      {"id": "green", "title": "跟门头一样的绿", "status": "keep", "summary": "和门头一致，但面包看着没熟。留到端午再用。", "at": "03-02 15:30", "me": ["哈哈哈真的像发霉了，留着吧，端午可以用。"], "images": [{"src": "img/05-绿色.png", "caption": "只换颜色"}], "from": ["slices"]}
+    ]},
+    {"title": "站到马路对面看", "when": "3.3", "summary": "看得清，比放得多重要。", "steps": [
+      {"id": "six", "title": "减到六片", "status": "base", "summary": "每片放大三成，打印出来退到 10 米外试过。", "at": "03-03 09:10", "me": ["八片太挤，站马路对面看不清"], "partner": ["退到 10 米外还能数清。"], "images": [{"src": "img/06-六片.png", "caption": "六片，右边补一句数量"}], "from": ["slices"]},
+      {"id": "door", "title": "挂上门", "status": "use", "summary": "去掉多余的字，只留名字和面包。店员翻一下就能改。", "at": "03-03 16:02", "me": ["可以，就这版。挂上去拍一张给我看看"], "partner": ["下午四点吐司剩 4 份，全麦剩 1 份，店员翻一下牌子就能改。"], "images": [{"src": "img/07-门口.png", "caption": "挂在门口的样子"}], "from": ["six"]}
+    ]}
+  ]
+}

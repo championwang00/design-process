@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "title": "项目名",
+    "me": "我",
+    "partner": "Claude",
+    "lang": "zh",
+    "colors": ["#517cd9", "#db71cb"],
+    "mark": "",
+    "base": ".",
+    "dialog": "dialog.json",
+    "fixes": {}
+  },
+  "chapters": [
+    {
+      "title": "先散开",
+      "when": "3.2 上午",
+      "summary": "这一章做了什么决定，一句话。",
+      "steps": [
+        {
+          "id": "start",
+          "title": "出发",
+          "status": "ref",
+          "summary": "拿到了什么、最重的一条要求是什么。",
+          "at": "03-02 10:00",
+          "me": [],
+          "partner": [],
+          "images": [],
+          "open": [],
+          "from": []
+        }
+      ]
+    }
+  ]
+}

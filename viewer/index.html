@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title></title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header id="bar">
+  <div class="b1">
+    <a class="logo" href="#" data-l="top"><img data-mark alt=""><b data-name></b></a>
+    <nav class="views" data-l="views"><button data-view="flow" data-t="flow" aria-pressed="true"></button><button data-view="log" data-t="log" aria-pressed="false"></button></nav>
+    <span class="sp"></span>
+    <button class="chip" id="main" data-t="only" aria-pressed="false"></button>
+    <button class="chip" id="pick" data-t="pick" aria-pressed="false"></button>
+  </div>
+  <nav id="chaps" data-l="chapters"></nav>
+</header>
+<main id="flow">
+  <section class="hero"><h1><img data-mark alt=""><b data-name></b><span data-t="tagline"></span></h1><p id="lead"></p><ul class="key"></ul></section>
+  <div id="list"><svg id="rail" aria-hidden="true"></svg><div id="rows"></div></div>
+  <p class="foot" id="foot"></p>
+</main>
+<main id="log" hidden><div class="find"><input id="q" type="search" data-l="search"><span id="cnt"></span></div><div id="msgs"></div></main>
+<dialog id="zoom" data-l="enlarged"><button class="rd" id="zx" data-l="close"><svg viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></svg></button><div id="zi"></div></dialog>
+<div id="tray" hidden><div class="tin"><b id="tn"></b><div id="tl"></div><button class="txt" id="clr" data-t="clear"></button><button class="go" id="copy" data-t="copy"></button></div></div>
+<script src="data.js"></script><script src="log.js"></script><script src="app.js"></script>
+</body></html>
